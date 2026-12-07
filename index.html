@@ -171,6 +171,15 @@
       @media (max-width: 560px) {
         .diff-grid, .steps, .team { grid-template-columns: 1fr; }
       }
+      /* Acessibilidade (WCAG 2.1 AA) */
+      :focus-visible { outline: 3px solid #8a6d1f; outline-offset: 2px; }
+      @media (prefers-color-scheme: dark) {
+        :focus-visible { outline-color: var(--accent); }
+      }
+      @media (prefers-reduced-motion: reduce) {
+        *, *::before, *::after { animation-duration: 0.01ms !important; animation-iteration-count: 1 !important; transition-duration: 0.01ms !important; }
+        html { scroll-behavior: auto !important; }
+      }
     </style>
   </head>
   <body>
@@ -178,16 +187,19 @@
       <div class="wrap nav">
         <a class="logo" href="#">Almeida &amp; Costa<small>ADVOCACIA</small></a>
         <button class="menu-btn" id="menuBtn" aria-label="Abrir menu">☰</button>
-        <ul class="nav-links" id="navLinks">
+        <nav aria-label="Navegação principal">
+          <ul class="nav-links" id="navLinks">
           <li><a href="#areas">Áreas de atuação</a></li>
           <li><a href="#sobre">O escritório</a></li>
           <li><a href="#como-funciona">Como funciona</a></li>
           <li><a href="#depoimentos">Depoimentos</a></li>
           <li><a href="#contato">Contato</a></li>
-        </ul>
+          </ul>
+        </nav>
         <a class="btn btn-sm" href="#contato">Agendar consulta</a>
       </div>
     </header>
+    <main>
 
     <section class="hero">
       <div class="wrap hero-grid">
@@ -385,6 +397,7 @@
       </div>
     </section>
 
+    </main>
     <footer>
       <div class="wrap">
         <span>© 2026 Almeida &amp; Costa Advocacia — OAB/SP 12.345 — Todos os direitos reservados.</span>
